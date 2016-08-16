@@ -7,7 +7,14 @@ If the entity has a primary key then you have to declare it. You do this with th
 You can also set some global custom conventions via property “DefaultPrimaryKeyNames”. 
 
 ## Set Reference (Foreign Key)
-If the entity has a reference to another entity then you have to declare a foreign key. You do this with the method WithReference(e => e.AddressId, typeof(Address)). The first parameter declares the field as foreign key and the second parameter declares the type of the referenced entity. 
+If the entity has a reference to another entity then you have to declare a foreign key. You do this with the method `WithReference(Expression<Func<T, object>> referenceExpression, Type referenceEntity)`. The first parameter declares the field as foreign key and the second parameter declares the type of the referenced entity. 
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.ForEntity<Person>()
+            .WithReference(e => e.AddressId, typeof(Address));
+    });
 
 ## Set Entity Specific Repository
 It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
