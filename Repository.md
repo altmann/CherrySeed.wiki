@@ -12,7 +12,7 @@ You can set a global repository with the method `WithRepository(IRepository repo
     var config = new CherrySeedConfiguration(cfg =>
     {
         ...
-        cfg.WithRepository(repository<todo>);
+        cfg.WithRepository(globalRepository);
         ...
     });
 
