@@ -14,3 +14,7 @@ var entityData = new EntityDataProvider.EntityData
                          }
                     }
                 },
+
+## Custom repository
+
+Create a new class which inherits from interface IRepository. The method SaveEntity(object obj) create a new entry from a specific entity in the database. The method RemoveEntities(Type type) remove all entries from a specific entity in the database. <todo LoadEntity>
