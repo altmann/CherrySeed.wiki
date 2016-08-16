@@ -10,3 +10,7 @@
 * [Further Settings](https://github.com/altmann/CherrySeed/wiki/Further-Settings)
 * [Extensions](https://github.com/altmann/CherrySeed/wiki/Extensions)
 
+## Releases
+
+* NuGet
+* Changelog
