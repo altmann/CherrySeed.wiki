@@ -1,4 +1,4 @@
-* [Home](https://github.com/altmann/CherrySeed/wiki)
+## [Home](https://github.com/altmann/CherrySeed/wiki)
 * [Getting Started](https://github.com/altmann/CherrySeed/wiki/Getting-Started)
 * [Configuration](https://github.com/altmann/CherrySeed/wiki/Configuration)
 * [Data Provider](https://github.com/altmann/CherrySeed/wiki/Data-Provider)
