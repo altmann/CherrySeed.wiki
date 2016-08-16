@@ -1,5 +1,5 @@
 # How do I use CherrySeed?
-CherrySeed require four things to work properly:
+CherrySeed require five things to work properly:
 - Entity Class
 - Entity Settings
 - Test Data
