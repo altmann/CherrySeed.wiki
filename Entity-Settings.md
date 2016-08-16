@@ -6,6 +6,7 @@ First, you have to declare the entity via method `ForEntity<T>()`. With this set
     var config = new CherrySeedConfiguration(cfg =>
     {
         ...
+        // entity Address seeded before entity Person
         cfg.ForEntity<Address>();
         cfg.ForEntity<Person>();
     });
