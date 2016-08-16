@@ -40,7 +40,11 @@ If the entity has a reference to another entity then you have to declare a forei
             .WithReference(e => e.AddressId, typeof(Address));
     });
 
-<todo id and model reference supported>
+Many O/R mapping frameworks support two ways to make references:
+- Foreign Key Field: The foreign key field of entity A contains the primary key id of the referenced entity B. Typical datatypes of foreign key fields are integer, Guid or string. 
+- Navigation Field: The navigation field of entity A contains a reference to the referenced entity B. The navigation field datatype is the class of the referenced entity B. 
+
+CherrySeed support both ways and will handle it for you in the background. 
 
 ## Set Entity Specific Repository
 It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
