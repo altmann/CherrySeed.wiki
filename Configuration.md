@@ -1,5 +1,3 @@
-# Configuration
-
 Create a CherrySeedConfiguration instance and initialize configuration via the constructor:
 
     var config = new CherrySeedConfiguration(cfg =>
