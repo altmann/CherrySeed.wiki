@@ -1,9 +1,9 @@
 A data provider defines test data of entities. If test data comes from a csv/json/xml file or is declared directly in C# code is up to the data provider. 
 
-# Existing Data Providers
+## Existing Data Providers
 Until now the CSV data provider is the only one which is available via Nuget. <todo> konfiguration, ...
 
-# Custom Data Providers
+## Custom Data Providers
 Implementing a custom data provider is easy. You have to create a class which inherits from IEntityDataProvider. More info about that here <todo shorter more details in extionsions topic>
-# Set Global Data Provider
+## Set Global Data Provider
 You can set a global data provider via the Property “EntityDataProvider” which is used globally for all entities. CherrySeed doesn’t support entity specific data provider. 
