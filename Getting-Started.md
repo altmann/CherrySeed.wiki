@@ -31,10 +31,10 @@ The repository is responsible for storing test data in the database. If Entity F
     var config = new CherrySeedConfiguration(cfg =>
     {
         // set data provider
-        cfg.WithDataProvider(new EfDataProvider());
+        cfg.WithDataProvider(new CsvDataProvider());
 
         // set repository
-        cfg.WithGlobalRepository(repository);
+        cfg.WithGlobalRepository(new EfRepository());
 
         // set entity specific settings
         cfg.ForEntity<Person>()
