@@ -3,11 +3,26 @@ Each entity have to be declared, so that CherrySeed knows the entity and also kn
 First, you have to declare the entity via method cfg.ForEntity<Person>(); With this setting CherrySeed knows that there is an entity Person in the test data. If you have multiple entities then you have multiple calls of cfg.ForEntity<T>(). Be careful, the order of the ForEntity settings is relevant. The seeding order is the same order like the order of the ForEntity settings. So if you have foreign keys, the order is important. 
 
 ## Set Primary Key
-If the entity has a primary key then you have to declare it. You do this with the method WithPrimaryKey(e => e.PersonId). To simplify this settings CherrySeed use some global conventions here. Property with Name “Id” or with Name “<ClassName>Id” are automatically declared as primary keys. So an entity “Person” with primary key “PersonId” doesn’t need a WithPrimaryKey(...) call. 
-You can also set some global custom conventions via property “DefaultPrimaryKeyNames”. 
+If the entity has a primary key then you have to declare it. You do this with the method `WithPrimaryKey(Expression<Func<T, object>> primaryKeyExpression)`. 
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.ForEntity<Person>()
+            .WithPrimaryKey(e => e.Identification);
+    });
+
+To simplify this primary key setting CherrySeed uses some global conventions here. Field with Name 'Id', 'ID', '<ClassName>Id' or '<ClassName>ID' are automatically declared as primary keys. So an entity 'Person' with primary key 'PersonId' doesn’t need a `WithPrimaryKey(...)` call. You can also set some global custom conventions with method `WithDefaultPrimaryKeyNames(params string[] primaryKeyNames)`. 
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.WithDefaultPrimaryKeyNames("Identification", "Prefix_{ClassName}_ID");
+        ...
+    });
 
 ## Set Reference (Foreign Key)
-If the entity has a reference to another entity then you have to declare a foreign key. You do this with the method `WithReference(Expression<Func<T, object>> referenceExpression, Type referenceEntity)`. The first parameter declares the field as foreign key and the second parameter declares the type of the referenced entity. 
+If the entity has a reference to another entity then you have to declare a foreign key. You do this with the method `WithReference(Expression<Func<T, object>> referenceExpression, Type referenceEntity)`. The first parameter declares a field as foreign key and the second parameter declares the type of the referenced entity. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
