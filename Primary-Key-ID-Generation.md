@@ -1,6 +1,4 @@
-In the test data human-readable primary key ids are used. During the seeding process these human-readable primary key ids are not inserted into the database. Instead CherrySeed replaces this human-readable ids with auto-generated primary key ids. Two mechanism to generate primary key ids are supported:
-* ID Generation via database
-* ID Generation via application
+In the test data human-readable primary key ids are used. During the seeding process these human-readable primary key ids are not inserted into the database. Instead CherrySeed replaces this human-readable ids with auto-generated primary key ids. 
 
 ## Existing ID Generators
 
