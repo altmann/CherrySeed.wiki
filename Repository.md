@@ -7,7 +7,14 @@ The Entity Framework repository is the only one which is available via Nuget. Mo
 Implementing custom repositories is as easy as implementing custom data providers. More info see <todo>
 
 ## Set Global Repository
-You can set a global repository via the Property “DefaultRepository” which is used globally for all entities. Some repositories use an extension method to make it more natural setting the global repository. For example the Entity Framework Repository provide the extension method UseEfRepository(...) for setting up the repository. 
+You can set a global repository with the method `WithRepository(IRepository repository)` which is used globally for all entities.
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.WithRepository(repository<todo>);
+        ...
+    });
 
 ## Set Entity Specific Repository
-It is also possible to override for a specific entity the global repository. For example one entity needs a special handling before inserting it to the database. <todo for example asp.net identity repository> More info see section Entity Settings. 
+It is also possible to override for a specific entity the global repository. For example one entity needs a special handling before inserting it to the database. More info see section Entity Settings. <todo>
