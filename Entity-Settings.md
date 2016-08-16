@@ -31,6 +31,8 @@ If the entity has a reference to another entity then you have to declare a forei
             .WithReference(e => e.AddressId, typeof(Address));
     });
 
+<todo id and model reference supported>
+
 ## Set Entity Specific Repository
 It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
 
