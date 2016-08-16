@@ -9,7 +9,7 @@ The database generates primary key ids. This is globally the default behaviour.
 CherrySeed generates primary key ids. Integer, Guid and String id generation is build-in. 
 
 ## Custom ID Generators
-If you need another id generator then you can also create a custom id generator. <todo see info extension>. You can set a custom ID Generator with the method <todo>
+If you need another id generator then you can create a custom id generator. <todo see info extension>. 
 
 ## Set Global ID Generator
 With the methods <todo> you can change the global ID generation mechanism.
