@@ -1,6 +1,7 @@
 # How do I use CherrySeed?
 CherrySeed require four things to work properly:
 - Entity Class
+- Entity Settings
 - Test Data
 - Data Provider
 - Repository
@@ -10,9 +11,13 @@ The entity class defines entity name and entity field names. Commonly you don’
 
     public class Person
     {
+        public int Identification { get; set; }
         public string Name { get; set; }
         public DateTime Birthdate { get; set; }
     }
+
+## Entity Settings
+With entity settings metadata is added to the entity. You define which field is the primary key, which fields are foreign keys, etc.
 
 ## Test Data
 Test data is the data which is inserted into the database. For example the entity Person with Name “Julia” and Birthdate 1990/01/01. This is your main work to create valid and good test data. <todo link>
@@ -22,3 +27,19 @@ The data provider defines the way how to load and define test data. If test data
 
 ## Repository
 The repository is responsible for storing test data in the database. If Entity Framework, Hibernate or another O/R mapping framework is used is up to the repository. <todo link>
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        // set data provider
+        cfg.WithDataProvider(new EfDataProvider());
+
+        // set repository
+        cfg.WithGlobalRepository(repository);
+
+        // set entity specific settings
+        cfg.ForEntity<Person>()
+            .WithPrimaryKey(e => e.Identification);
+    });
+
+    var cherrySeeder = config.CreateSeeder();
+    cherrySeeder.Seed();
