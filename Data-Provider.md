@@ -7,4 +7,11 @@ Until now the CSV data provider is the only one which is available via Nuget. Mo
 Implementing a custom data provider is easy. You have to create a class which inherits from `IEntityDataProvider`. More info see <todo shorter more details in extionsions topic>
 
 ## Set Global Data Provider
-You can set a global data provider via the property “EntityDataProvider” which is used globally for all entities. CherrySeed doesn’t support entity specific data provider. 
+You can set a global data provider via the property `EntityDataProvider` which is used globally for all entities. CherrySeed doesn’t support entity specific data provider. 
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.WithRepository(repository<todo>);
+        ...
+    });
