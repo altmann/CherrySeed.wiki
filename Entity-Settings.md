@@ -1,7 +1,8 @@
 Metadata of each entity have to be defined, so that CherrySeed knows the entity and also knows which fields are primary keys, which fields are foreign keys, which entity specific repositories should be used, etc. 
 
 ## Set Entity
-First, you have to declare the entity via method `ForEntity<T>()`. With this setting CherrySeed knows that there is an entity of a specific type T in the test data. If you have multiple entities then you have multiple calls of `ForEntity<T>()`. Be careful, the order of the `ForEntity<T>()` settings is relevant. The seeding order is the same order like the order of the `ForEntity<T>()` settings. So if you have foreign keys, the order is important. 
+First, you have to declare the entity via method `ForEntity<T>()`. With this setting CherrySeed knows that there is an entity of a specific type T in the test data. If you have multiple entities then you have multiple calls of `ForEntity<T>()`. 
+Be careful, the order of the `ForEntity<T>()` calls is relevant. The seeding order is the same order like the order of the `ForEntity<T>()` settings. So if you have foreign keys the order is important. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
