@@ -31,7 +31,7 @@ Property `Objects` defines test data as `Dictionary<string, string>`. The key of
         }
     };
 
-To set your self-created data provider globally, [Set Global Data Provider](./Data-Provider#set-global-data-provider).
+To set your self-created data provider globally see [Set Global Data Provider](./Data-Provider#set-global-data-provider).
 
 ## Custom repository
 
