@@ -73,9 +73,3 @@ It is also possible to overwrite the global ID generator for a specific entity. 
     });
 
 More info about primary key generators and these different methods see [Primary Key ID Generation](./Primary-Key-ID-Generation).
-
-Many O/R mapping frameworks support two ways to generate a primary key id: 
-- ID Generation via Database
-- ID Generation via Application
-
- 
