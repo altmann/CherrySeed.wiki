@@ -23,7 +23,7 @@ If the entity has a primary key then you have to declare it. You do this with th
             .WithPrimaryKey(e => e.Identification);
     });
 
-To simplify this primary key setting CherrySeed uses some global conventions here. Field with Name 'Id', 'ID', '<<ClassName>>Id' or '<ClassName>ID' are automatically declared as primary keys. So an entity 'Person' with primary key 'PersonId' doesn’t need a `WithPrimaryKey(...)` call. You can also set some global custom conventions with method `WithDefaultPrimaryKeyNames(params string[] primaryKeyNames)`. 
+To simplify this primary key setting CherrySeed uses some global conventions here. Field with Name 'Id', 'ID', '&lt;ClassName&gt;Id' or '&lt;ClassName&gt;ID' are automatically declared as primary keys. So an entity 'Person' with primary key 'PersonId' doesn’t need a `WithPrimaryKey(...)` call. You can also set some global custom conventions with method `WithDefaultPrimaryKeyNames(params string[] primaryKeyNames)`. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -59,4 +59,3 @@ It is possible to override for a specific entity the global repository. You do t
     });
 
 ## Set Entity Specific ID Generator
-<todo>
