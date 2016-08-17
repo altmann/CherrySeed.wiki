@@ -58,4 +58,24 @@ It is possible to override for a specific entity the global repository. You do t
             .WithRepository(entitySpecificRepository);
     });
 
-## Set Entity Specific ID Generator
+## Set Entity Specific Primary Key ID Generator
+It is also possible to overwrite the global ID generator for a specific entity. To do that you have to call one of these methods.
+- `WithPrimaryKeyIdGenerationInDatabase()`
+- `WithPrimaryKeyIdGenerationInApplicationAsInteger(int startId = 1, int steps = 1)`
+- `WithPrimaryKeyIdGenerationInApplicationAsGuid()`
+- `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.ForEntity<Person>()
+            .WithPrimaryKeyIdGenerationInApplicationAsInteger();
+    });
+
+More info about primary key generators and these different methods see [Primary Key ID Generation](./Primary-Key-ID-Generation).
+
+Many O/R mapping frameworks support two ways to generate a primary key id: 
+- ID Generation via Database
+- ID Generation via Application
+
+ 
