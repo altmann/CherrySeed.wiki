@@ -5,7 +5,7 @@ But there are some rules which are valid für all data providers:
 No matter what test data format is used you have to set the entity name, the entity field names and the entity field values. 
 For example the CSV Data provider set the entity name via CSV file name, the entity field names via first row of CSV and the entity field values via second to x rows of CSV. 
 
-### How to have an match?
+### How to have a match?
 The entity name in the test data should match with the entity class name. There are three ways to have a match:
 Entity name in the test data should match with the full name of the entity class. The full name of a class is the fully qualified name of the class, including its namespace but not its assembly. (e.g. “MyNamespace.MyEntityClass”)
 Entity name in the test data should match with the name of the entity class. (e.g. “MyEntityClass”)
