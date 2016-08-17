@@ -31,6 +31,8 @@ Property `Objects` defines test data as `Dictionary<string, string>`. The key of
         }
     };
 
+To set your self-created data provider globally, [Set Global Data Provider](./Data-Provider#set-global-data-provider).
+
 ## Custom repository
 
 Create a new class which inherits from interface IRepository. The method SaveEntity(object obj) create a new entry from a specific entity in the database. The method RemoveEntities(Type type) remove all entries from a specific entity in the database. <todo LoadEntity>
