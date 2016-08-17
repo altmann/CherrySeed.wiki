@@ -1,18 +1,33 @@
-In the test data human-readable primary key ids are used. During the seeding process these human-readable primary key ids are not inserted into the database. Instead CherrySeed replaces this human-readable ids with auto-generated primary key ids. 
+In the test data human-readable primary key IDs are used. During the seeding process these human-readable primary key IDs are not inserted into the database. Instead CherrySeed using an build-in logic to set primary keys. 
+
+Commonly O/R mapping frameworks supports two ways to generate primary key IDs:
+- ID Generation in Database (Database is responsible to generate valid primary key IDs)
+- ID Generation in Application (Application is responsible to generate valid primary key IDs)
+
+Both ways are supported in CherrySeed, so it is up to you to choose one way.  
 
 ## Existing ID Generators
 
-### Id generation via database
-The database generates primary key ids. This is globally the default behaviour. 
+### ID Generation in Database
+The database generates primary key IDs. This is globally the default behaviour. 
 
-### Integer/Guid/String Id generation via application
-CherrySeed generates primary key ids. Integer, Guid and String id generation is build-in. 
+### ID Generation in Application
+CherrySeed replaces the human-readable IDs which are defined in the test data with auto-generated primary key IDs. The following ID generators are supported:
+- Integer ID Generator: `WithPrimaryKeyIdGenerationInApplicationAsInteger(int startId = 1, int steps = 1)`
+- Guid ID Generator: `WithPrimaryKeyIdGenerationInApplicationAsGuid()`
+- String ID Generator: `WithPrimaryKeyIdGenerationInApplicationAsString(string prefix = "", int startId = 1, int steps = 1)`
 
 ## Custom ID Generators
-If you need another id generator then you can create a custom id generator. <todo see info extension>. 
+If you need another ID generator then you can create a custom one. More info see [Extensions](./Extensions). You set a custom ID generator with method `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`.
 
 ## Set Global ID Generator
-With the methods <todo> you can change the global ID generation mechanism.
+A global primary key ID generator is set with the above described methods. 
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.WithPrimaryKeyIdGenerationInApplicationAsInteger();
+    });
 
 ## Set Entity Specific ID Generator
-It is possible to override for a specific entity the global id generator. <todo more info see Entity Settings topic>
+To override for a specific entity the global ID generator, see [Set Entity Specific Primary Key ID Generator](./Entity-Settings#set-entity-specific-primary-key-id-generator)
