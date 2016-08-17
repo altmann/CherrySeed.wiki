@@ -21,7 +21,7 @@ CherrySeed replaces the human-readable IDs which are defined in the test data wi
 If you need another ID generator then you can create a custom one. More info see [Extensions](./Extensions). You set a custom ID generator with method `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`.
 
 ## Set Global ID Generator
-A global primary key ID generator is set with the above described methods. 
+A global primary key ID generator is set with the above described methods. For example to to setup integer id generator globally you have to write these lines of code:
 
     var config = new CherrySeedConfiguration(cfg =>
     {
