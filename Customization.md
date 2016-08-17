@@ -35,4 +35,20 @@ To set your self-created data provider globally see [Set Global Data Provider](.
 
 ## Custom repository
 
-Create a new class which inherits from interface IRepository. The method SaveEntity(object obj) create a new entry from a specific entity in the database. The method RemoveEntities(Type type) remove all entries from a specific entity in the database. <todo LoadEntity>
+Create a new class which inherits from interface IRepository. 
+
+    public class MyCustomRepository : IRepository
+    {
+        public void SaveEntity(object obj)
+        { ... }
+
+        public void RemoveEntities(Type type)
+        { ... }
+
+        public object LoadEntity(Type type, object id)
+        { ... }
+    }
+
+Method `SaveEntity(object obj)` creates a new entry from a specific entity in the database. Method `RemoveEntities(Type type)` removes all entries from a specific entity in the database. Parameter `type` is the entity class. Method `LoadEntity(Type type, object id)` loads a specific entry of a specific entity from the database. Parameter `type` is the entity class and parameter `id` is the primary key id. 
+
+To set your self-created repository globally see [Set Global Repository](./Repository#set-global-repository) or to set it entity-specific see [Set Entity Specific Repository](./Repository#set-entity-specific-repository).
