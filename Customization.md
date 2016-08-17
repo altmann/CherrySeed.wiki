@@ -12,24 +12,24 @@ Implementing a custom data provider is easy. Create a class which inherits from 
         }
     }
 
-The method GetEntityData() returns a list of objects of class EntityData. The class EntityData consists of a property EntityName. This property should match with the name of the entity class. [How to have a match](./Defining-Test-Data#how-to-have-a-match).
+Method `GetEntityData()` returns a list of objects of class `EntityData`. The class `EntityData` consists of a property `EntityName`. This property should match with the name of the entity class. [How to have a match](./Defining-Test-Data#how-to-have-a-match).
 
-The property Objects defines as Dictionary the test data entries. The key of the dictionary is the field name, the value of the dictionary the corresponding field value.
+Property `Objects` defines test data as `Dictionary<string, string>`. The key of the dictionary contains the field name, the value of the dictionary contains the corresponding field value.
  
-var entityData = new EntityDataProvider.EntityData
-                {
-                    EntityName = "MyNamespace.MyEntity",
-                    Objects = new List<Dictionary<string, string>>
-                    {
-                        new Dictionary<string, string>
-                        {
-                            { "Id", "1" },
-                            { "Name", "Michael" },
-                            { "Date", "2016-01-01" },
-                            { "IsEnabled", "true" }
-                         }
-                    }
-                },
+    var entityData = new EntityData
+    {
+        EntityName = "MyNamespace.MyEntity",
+        Objects = new List<Dictionary<string, string>>
+        {
+            new Dictionary<string, string>
+            {
+                { "Id", "1" },
+                { "Name", "Michael" },
+                { "Date", "2016-01-01" },
+                { "IsEnabled", "true" }
+            }
+        }
+    };
 
 ## Custom repository
 
