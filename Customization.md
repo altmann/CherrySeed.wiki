@@ -52,3 +52,15 @@ Create a new class which inherits from interface IRepository.
 Method `SaveEntity(object obj)` creates a new entry from a specific entity in the database. Method `RemoveEntities(Type type)` removes all entries from a specific entity in the database. Parameter `type` is the entity class. Method `LoadEntity(Type type, object id)` loads a specific entry of a specific entity from the database. Parameter `type` is the entity class and parameter `id` is the primary key id. 
 
 To set your self-created repository globally see [Set Global Repository](./Repository#set-global-repository) or to set it entity-specific see [Set Entity Specific Repository](./Repository#set-entity-specific-repository).
+
+## Custom Primary Key ID Generator
+
+Create a new class which inherits from `IPrimaryKeyIdGenerator`.
+
+    public class MyCustomIdGenerator : IPrimaryKeyIdGenerator
+    {
+        public object Generate()
+        { ... }
+    }
+
+Method `Generate()` should return an unique identifier. It is up to the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Set Entity Specific ID Generator](./Primary-Key-ID-Generation#set-entity-specific-id-generator).
