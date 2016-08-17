@@ -74,4 +74,5 @@ The following lines of code shows how to set an integer primary key id generator
         cfg.ForEntity<Person>()
             .WithPrimaryKeyIdGenerationInApplicationAsInteger();
     });
+
 More info about primary key generators and these different methods see [Primary Key ID Generation](./Primary-Key-ID-Generation).
