@@ -1,6 +1,6 @@
 CherrySeed is built from scratch with one architecture objective - customization and extensibility. So it is possible to create your own custom data providers, repositories, primary key ID generators, etc. 
 
-## Custom Data Providers
+## Custom Data Provider
 
 Implementing a custom data provider is easy. Create a class which inherits from `IDataProvider`. 
 
