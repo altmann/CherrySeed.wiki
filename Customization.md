@@ -1,5 +1,21 @@
+CherrySeed is built from scratch with one architecture objective - customization and extensibility. So it is possible to create your own custom data providers, repositories, primary key ID generators, etc. 
+
 ## Custom Data Providers
-Implementing a custom data provider is easy. You have to create a class which inherits from IEntityDataProvider. The method GetEntityData() returns a list of objects of class EntityData. The class EntityData consists of a property EntityName, which is a unique identifier of an entity. This unique identifier should be the full name of the entity class (e.g. MyNamespace.MyEntity). The property Objects defines as Dictionary the test data entries. The key of the dictionary is the field name, the value of the dictionary the corresponding field value. 
+
+Implementing a custom data provider is easy. Create a class which inherits from `IDataProvider`. 
+
+    public class MyCustomDataProvider : IDataProvider
+    {
+        public List<EntityData> GetEntityData()
+        {
+             ...
+        }
+    }
+
+The method GetEntityData() returns a list of objects of class EntityData. The class EntityData consists of a property EntityName. This property should match with the name of the entity class. How to have a match see [How to have a match](./Defining-Test-Data#how-to-have-a-match).
+
+The property Objects defines as Dictionary the test data entries. The key of the dictionary is the field name, the value of the dictionary the corresponding field value.
+ 
 var entityData = new EntityDataProvider.EntityData
                 {
                     EntityName = "MyNamespace.MyEntity",
