@@ -48,6 +48,9 @@ Many O/R mapping frameworks support two ways to make references:
 
 CherrySeed support both ways and will handle it for you in the background. 
 
+## Set Entity Name
+<todo>
+
 ## Set Entity Specific Repository
 It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
 
