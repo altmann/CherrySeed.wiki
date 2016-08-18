@@ -8,6 +8,11 @@
 * [Primary Key ID Generation](https://github.com/altmann/CherrySeed/wiki/Primary-Key-ID-Generation)
 * [Type Transformations](https://github.com/altmann/CherrySeed/wiki/Type-Transformations)
 * [Further Settings](https://github.com/altmann/CherrySeed/wiki/Further-Settings)
+
+## Customization and Extensions
+
+* CSV Data Provider
+* Entity Framework Repository
 * [Customization](https://github.com/altmann/CherrySeed/wiki/Customization)
 
 ## Releases
