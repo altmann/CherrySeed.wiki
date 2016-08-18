@@ -1,4 +1,4 @@
-Defining test data is up to the data provider. So if you use the CSV data provider then you have to follow the rules of this data provider and define the test data in CSV. 
+How to load and define test data is up to the data provider. So if you use the CSV data provider then you have to follow the rules of this data provider and define the test data in CSV. 
 But there are some rules which are valid für all data providers:
 
 ## Define Entity and their Fields
@@ -11,7 +11,21 @@ Entity name in the test data should match with the full name of the entity class
 Entity name in the test data should match with the name of the entity class. (e.g. “MyEntityClass”)
 Entity name in the test data should match with the entity name which is set via entity specific setting HasEntityName(...)
 The field name of an entity in the test data should match exactly with the the field name of the entity class. 
+
+### Handling null and Empty String
+
+Often an entity consists of nullable fields, for example `Nullable<int>`. To set a nullable field to null you have to keep it empty. CherrySeed recognice that the field is empty and replace it with a real null value during the seeding process. 
+
+To set a string field to empty you have to write the constant `$EMPTY$`. With this constant CherrySeed knows that you mean an empty string and replace this constant with a real empty string. If you want to change this constant globally to another one then you can do it with the method `WithEmptyStringMarker(string marker)`.
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        cfg.WithEmptyStringMarker("%MyCustomEmptyString%");
+        ...
+    });
+
 ## Define Primary Keys
 You also have to define primary key ids in the test data. It is recommended to use human-readable ids like “1”, “2”, “3” or “Person1”, “Person2”, “Person3” because you have to use these ids to setup references between entities. 
+
 ## Define References (=Foreign Keys)
 Defining references between entities is also possible. Here you have a field on an entity which is a foreign key and in which you have to insert the primary key id of another entity. During the seeding process these entity references are resolved automatically. 
