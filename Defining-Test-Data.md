@@ -16,10 +16,10 @@ The entity name in the test data should match with the entity class name. There 
 
 | Entity Name in Test Data  | C# Code | Entity Settings | Match (yes/no) |
 | ------------------------- | ------- |-----------------|----------------|
-| Domain.Entities.Person | `public class Person { }` in namespace `Domain.Entities` |  | yes |
-| Person                 | `public class Person { }` in namespace `Domain.Entities` |  | yes |
-| MyPerson               | `public class Person { }` in namespace `Domain.Entities` |  | no  |
-| MyPerson               | `public class Person { }` in namespace `Domain.Entities` | `HasEntityName("MyPerson")` | yes |
+| Domain.Entities.Person | `class Person { }` in namespace `Domain.Entities` |  | yes |
+| Person                 | `class Person { }` in namespace `Domain.Entities` |  | yes |
+| MyPerson               | `class Person { }` in namespace `Domain.Entities` |  | no  |
+| MyPerson               | `class Person { }` in namespace `Domain.Entities` | `HasEntityName("MyPerson")` | yes |
 
 The field name of an entity in the test data should match exactly with the the field name of the entity class. There is no intelligent logic behind. 
 
