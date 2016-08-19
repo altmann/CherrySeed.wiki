@@ -36,7 +36,7 @@ To set a string field to empty you have to write the constant `$EMPTY$`. With th
     });
 
 ## Define Primary Keys
-You also have to define primary key IDs in the test data. As primary key ID you don't have to use "1", "2", "3". Instead you can use human-readable IDs like "Person1", "Person2", "Person3" or "Vincent Masuka", "Debra Morgan", "Jesse Katsopolis". These human-readable IDs are replaced to valid primary key IDs during the seeding process. It is a big advantage to have these humand-readable IDs because you have to use these IDs to setup references between entities. 
+You also have to define primary key IDs in the test data. As primary key ID you don't have to use "1", "2", "3". Instead you can use human-readable IDs like "Person1", "Person2", "Person3" or "Vincent Masuka", "Debra Morgan", "Jesse Katsopolis". These human-readable IDs are replaced to valid primary key IDs during the seeding process. It is a big advantage to have these human-readable IDs because you have to use these IDs to setup references between entities. 
 
 ## Define References (=Foreign Keys)
 Defining references between entities is also possible. Here you have a field on an entity which is a foreign key and in which you have to insert the human-readable primary key ID of another entity. During the seeding process these entity references are resolved automatically. 
