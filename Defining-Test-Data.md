@@ -7,10 +7,21 @@ For example the CSV Data provider set the entity name via CSV file name, the ent
 
 ### How to have a match?
 The entity name in the test data should match with the entity class name. There are three ways to have a match:
-Entity name in the test data should match with the full name of the entity class. The full name of a class is the fully qualified name of the class, including its namespace but not its assembly. (e.g. “MyNamespace.MyEntityClass”)
-Entity name in the test data should match with the name of the entity class. (e.g. “MyEntityClass”)
-Entity name in the test data should match with the entity name which is set via entity specific setting HasEntityName(...)
-The field name of an entity in the test data should match exactly with the the field name of the entity class. 
+
+- Entity name in the test data match with the full name of the entity class. The full name of a class is the fully qualified name of the class, including its namespace but not its assembly (e.g. `MyNamespace.MyEntityClass`).
+
+- Entity name in the test data match with the name of the entity class (e.g. `MyEntityClass`).
+
+- Entity name in the test data match with the entity name which is set via entity specific setting `HasEntityName(string entityName)`. 
+
+| Entity Name in Test Data  | C# Code | Entity Settings | Match (yes/no) |
+| ------------------------- | ------- |-----------------|----------------|
+| Domain.Entities.Person | `public class Person { }` in namespace `Domain.Entities` |  | yes |
+| Person                 | `public class Person { }` in namespace `Domain.Entities` |  | yes |
+| MyPerson               | `public class Person { }` in namespace `Domain.Entities` |  | no  |
+| MyPerson               | `public class Person { }` in namespace `Domain.Entities` | `HasEntityName("MyPerson")` | yes |
+
+The field name of an entity in the test data should match exactly with the the field name of the entity class. There is no intelligent logic behind. 
 
 ### Handling null and Empty String
 
@@ -25,7 +36,7 @@ To set a string field to empty you have to write the constant `$EMPTY$`. With th
     });
 
 ## Define Primary Keys
-You also have to define primary key ids in the test data. It is recommended to use human-readable ids like “1”, “2”, “3” or “Person1”, “Person2”, “Person3” because you have to use these ids to setup references between entities. 
+You also have to define primary key IDs in the test data. As primary key ID you don't have to use "1", "2", "3". Instead you can use human-readable IDs like "Person1", "Person2", "Person3" or "Vincent Masuka", "Debra Morgan", "Jesse Katsopolis". These human-readable IDs are replaced to valid primary key IDs during the seeding process. It is a big advantage to have these humand-readable IDs because you have to use these IDs to setup references between entities. 
 
 ## Define References (=Foreign Keys)
-Defining references between entities is also possible. Here you have a field on an entity which is a foreign key and in which you have to insert the primary key id of another entity. During the seeding process these entity references are resolved automatically. 
+Defining references between entities is also possible. Here you have a field on an entity which is a foreign key and in which you have to insert the human-readable primary key ID of another entity. During the seeding process these entity references are resolved automatically. 
