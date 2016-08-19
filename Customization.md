@@ -82,7 +82,7 @@ To create a custom type transformation you have to create a class which inherits
         }
     }
 
-At the end you have to register this custom type transformation with method `AddTypeTransformation(Type type, ITypeTransformation transformation)`. Now CherrySeed know this custom type transformation and use it automatically if the destination type is the registered type. 
+At the end you have to register this custom type transformation with method `AddTypeTransformation(Type type, ITypeTransformation transformation)`. With this registration CherrySeed knows this custom type transformation and use it automatically if the destination type is the registered type. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -90,4 +90,10 @@ At the end you have to register this custom type transformation with method `Add
         ...
     });
                 
-It is also possible to <todo>
+It is also possible to override build-in type transformations. For example to override the type transformation of type string you have to configure CherrySeed in the following way:
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        cfg.AddTypeTransformation(typeof(string), new MySpecialStringTransformation());
+        ...
+    });
