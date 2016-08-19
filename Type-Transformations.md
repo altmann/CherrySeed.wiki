@@ -1,11 +1,12 @@
-CherrySeed use internally a transformation mechanism to set the values of an entity. So CherrySeed needs a transformation logic between string and the destination type. For doing that some common types are already supported:
-- Boolean
-- DateTime
-- Enum (as text or number)
-- Guid
-- Integer
-- Double
-- Decimal
+CherrySeed use internally a mechanism to set the fields of an entity. This mechanism use a transformation logic which transforms values from type string to the correct destination type. Many types are supported:
+
+- Boolean/Nullable Boolean
+- DateTime/Nullable DateTime
+- Enum (as text or number)/Nullable Enum
+- Guid/Nullable Guid
+- Integer/Nullable Integer
+- Double/Nullable Double
+- Decimal/Nullable Decimal
 - String
 
-If you need a further type transformation then you can extend CherrySeed easily. You only have to create a class which inherits from ITypeTransformation, implement the method Transform and register this new transformation class via property “TypeTransformations”. 
+If you need further type transformations then you can extend CherrySeed easily. More info see [C]()<todo>
