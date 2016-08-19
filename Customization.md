@@ -64,3 +64,30 @@ Create a new class which inherits from `IPrimaryKeyIdGenerator`.
     }
 
 Method `Generate()` should return an unique identifier. It is up to the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Set Entity Specific ID Generator](./Entity-Settings#set-entity-specific-primary-key-id-generator).
+
+## Custom Type Transformations
+
+To create a custom type transformation you have to create a class which inherits from `ITypeTransformation`. Method `Transform(Type type, string str)` is responsible to transform NOT nullable values. On the other side method `TransformNullable(Type type, string str)` is responsible to transform nullable values. 
+
+    public class CustomTypeTransformation: ITypeTransformation
+    {
+        public object Transform(Type type, string str)
+        {
+            // do here some magic transformations
+        }
+
+        public object TransformNullable(Type type, string str)
+        {
+            // do here some magic transformations
+        }
+    }
+
+At the end you have to register this custom type transformation with method `AddTypeTransformation(Type type, ITypeTransformation transformation)`. Now CherrySeed know this custom type transformation and use it automatically if the destination type is the registered type. 
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        cfg.AddTypeTransformation(typeof(customType), new CustomTypeTransformation());
+        ...
+    });
+                
+It is also possible to <todo>
