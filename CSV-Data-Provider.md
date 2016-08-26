@@ -18,9 +18,9 @@ This extension provide some configurations which can set via class `CsvDataProvi
 
 | Setting Name  | Description | Default Value | Example |
 | ------------------------- | ------- |-----------------|----------------|
-| FolderPath | Folder path which contains CSV files |  | C:\Temp\TestData\ |
-| CsvFilePaths | List of CSV file paths |  | C:\Temp\TestData\Person.csv |
-| Delimiter | Delimiter which separates values in CSV file | ";" | "," |
+| `FolderPath` | Folder path which contains CSV files |  | `"C:\Temp\TestData\"` |
+| `CsvFilePaths` | List of CSV file paths |  | `"C:\Temp\TestData\Person.csv"` |
+| `Delimiter` | Delimiter which separates values in CSV file | `";"` | `","` |
 
 ## How To Use It
 
