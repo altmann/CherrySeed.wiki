@@ -11,9 +11,9 @@
 
 ## Extensions and Customization
 
-* CSV Data Provider
-* Entity Framework Repository
-* [Customization](https://github.com/altmann/CherrySeed/wiki/Customization)
+* [CSV Data Provider}(./CSV-Data-Provider)
+* [Entity Framework Repository](./Entity-Framework-Repository)
+* [Customization](./Customization)
 
 ## Releases
 
