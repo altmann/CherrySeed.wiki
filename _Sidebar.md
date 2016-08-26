@@ -9,7 +9,7 @@
 * [Type Transformations](https://github.com/altmann/CherrySeed/wiki/Type-Transformations)
 * [Further Settings](https://github.com/altmann/CherrySeed/wiki/Further-Settings)
 
-## Customization and Extensions
+## Extensions and Customization
 
 * CSV Data Provider
 * Entity Framework Repository
