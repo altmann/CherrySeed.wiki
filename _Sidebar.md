@@ -11,7 +11,7 @@
 
 ## Extensions and Customization
 
-* [CSV Data Provider}(./CSV-Data-Provider)
+* [CSV Data Provider](./CSV-Data-Provider)
 * [Entity Framework Repository](./Entity-Framework-Repository)
 * [Customization](./Customization)
 
