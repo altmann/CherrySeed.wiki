@@ -50,9 +50,14 @@ CherrySeed support both ways and will handle it for you in the background.
 
 ## Set Entity Name
 
-You can use the method `HasEntityName(string entityName)` to set for a specific entity a custom entity name. More info see todo.
+You can use the method `HasEntityName(string entityName)` to set for a specific entity a custom entity name. More info see [How to have a match?](./Defining-Test-Data#how-to-have-a-match).
 
-todo code
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.ForEntity<Person>()
+            .HasEntityName("MyCustomPerson");
+    });
 
 ## Set Entity Specific Repository
 It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
