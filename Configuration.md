@@ -15,4 +15,4 @@ Once created a CherrySeedConfiguration instance can’t be changed or modified.
 
 There are two types of settings:
 - Global settings are valid for all entities. 
-- Entity specific settings overwrites global settings for a specific entity.
+- Entity specific settings overwrites global settings for a specific entity. More info see [Entity Settings](./Entity-Settings).
