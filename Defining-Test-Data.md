@@ -3,7 +3,7 @@ But there are some rules which are valid für all data providers:
 
 ## Define Entity and their Fields
 No matter what test data format is used you have to set the entity name, the entity field names and the entity field values. 
-For example the CSV Data provider set the entity name via CSV file name, the entity field names via first row of CSV and the entity field values via second to x rows of CSV. 
+For example the CSV data provider set the entity name via CSV file name, the entity field names via first row of CSV and the entity field values starting from second row of CSV. 
 
 ### How to have a match?
 The entity name in the test data should match with the entity class name. There are three ways to have a match:
