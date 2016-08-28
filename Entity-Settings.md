@@ -1,6 +1,7 @@
-Metadata of each entity have to be defined, so that CherrySeed knows the entity and also knows which fields are primary keys, which fields are foreign keys, which entity specific repositories should be used, etc. 
+Metadata of each entity have to be defined, so that CherrySeed knows the entity and also knows which fields are primary keys, which fields are foreign keys which entity specific repositories should be used, etc. 
 
 ## Set Entity
+
 First, you have to declare the entity via method `ForEntity<T>()`. With this setting CherrySeed knows that there is an entity of a specific type T in the test data. If you have multiple entities then you have multiple calls of `ForEntity<T>()`. 
 
 Be careful, the order of the `ForEntity<T>()` calls is relevant. The seeding order is the same order like the order of the `ForEntity<T>()` settings. So if you have foreign keys the order is important. 
@@ -14,6 +15,7 @@ Be careful, the order of the `ForEntity<T>()` calls is relevant. The seeding ord
     });
 
 ## Set Primary Key
+
 If the entity has a primary key then you have to declare it. You do this with the method `WithPrimaryKey(Expression<Func<T, object>> primaryKeyExpression)`. 
 
     var config = new CherrySeedConfiguration(cfg =>
@@ -33,6 +35,7 @@ To simplify this primary key setting CherrySeed uses some global conventions her
     });
 
 ## Set Reference (Foreign Key)
+
 If the entity has a reference to another entity then you have to declare a foreign key. You do this with the method `WithReference(Expression<Func<T, object>> referenceExpression, Type referenceEntity)`. The first parameter declares a field as foreign key and the second parameter declares the type of the referenced entity. 
 
     var config = new CherrySeedConfiguration(cfg =>
@@ -60,6 +63,7 @@ You can use the method `HasEntityName(string entityName)` to set for a specific 
     });
 
 ## Set Entity Specific Repository
+
 It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
 
     var config = new CherrySeedConfiguration(cfg =>
@@ -70,6 +74,7 @@ It is possible to override for a specific entity the global repository. You do t
     });
 
 ## Set Entity Specific Primary Key ID Generator
+
 It is also possible to overwrite the global ID generator for a specific entity. To do that you have to call one of these methods:
 
 - `WithPrimaryKeyIdGenerationInDatabase()`
