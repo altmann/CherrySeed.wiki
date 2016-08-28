@@ -9,18 +9,22 @@ Both ways are supported in CherrySeed, so it is up to you to choose one way.
 ## Existing ID Generators
 
 ### ID Generation in Database
+
 The database generates primary key IDs. This is globally the default behaviour. 
 
 ### ID Generation in Application
+
 CherrySeed replaces the human-readable IDs which are defined in the test data with auto-generated primary key IDs. The following ID generators are supported:
 - Integer ID Generator: `WithPrimaryKeyIdGenerationInApplicationAsInteger(int startId = 1, int steps = 1)`
 - Guid ID Generator: `WithPrimaryKeyIdGenerationInApplicationAsGuid()`
 - String ID Generator: `WithPrimaryKeyIdGenerationInApplicationAsString(string prefix = "", int startId = 1, int steps = 1)`
 
 ## Custom ID Generators
+
 If you need another ID generator then you can create a custom one. More info see [Extensions](./Extensions). You set a custom ID generator with method `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`.
 
 ## Set Global ID Generator
+
 A global primary key ID generator is set with the above described methods. For example to to setup integer id generator globally you have to write these lines of code:
 
     var config = new CherrySeedConfiguration(cfg =>
@@ -30,4 +34,5 @@ A global primary key ID generator is set with the above described methods. For e
     });
 
 ## Set Entity Specific ID Generator
+
 To override for a specific entity the global ID generator, see [Set Entity Specific Primary Key ID Generator](./Entity-Settings#set-entity-specific-primary-key-id-generator)
