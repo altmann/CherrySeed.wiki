@@ -9,4 +9,4 @@ CherrySeed use internally a mechanism to set the fields of an entity. This mecha
 - Decimal/Nullable Decimal
 - String
 
-If you need further type transformations then you can extend CherrySeed easily. More info see [C]()<todo>
+If you need further type transformations then you can extend CherrySeed easily. More info see [Custom Primary Key ID Generator](./Customization#custom-primary-key-id-generator)<todo>
