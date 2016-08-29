@@ -22,3 +22,4 @@
 
 * NuGet
 * [Changelog](./Changelog)
+* [Contact](./Contact)
