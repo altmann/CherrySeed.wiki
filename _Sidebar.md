@@ -9,13 +9,16 @@
 * [Type Transformations](https://github.com/altmann/CherrySeed/wiki/Type-Transformations)
 * [Further Settings](https://github.com/altmann/CherrySeed/wiki/Further-Settings)
 
-## Extensions and Customization
+## Existing Extensions
 
 * [CSV Data Provider](./CSV-Data-Provider)
 * [Entity Framework Repository](./Entity-Framework-Repository)
+
+## Customization
+
 * [Customization](./Customization)
 
 ## Releases
 
 * NuGet
-* Changelog
+* [Changelog](./Changelog)
