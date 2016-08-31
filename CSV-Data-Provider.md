@@ -4,7 +4,7 @@ This extension is a data provider for CherrySeed which defines and loads test da
 
 ## Install
 
-Install CSV Data Provider via NuGet. 
+Install CSV Data Provider via [NuGet](https://www.nuget.org/packages/CherrySeed.DataProviders.Csv/). 
 
 ## How To Define Test Data
 
@@ -43,4 +43,6 @@ Here is a code block which initiate a CSV data provider and set it globally in C
 
 ## Changelog
 
-todo
+### v1.0.1
+
+- Initial version
