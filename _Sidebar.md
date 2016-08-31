@@ -20,6 +20,6 @@
 
 ## Releases
 
-* NuGet
+* [NuGet](https://www.nuget.org/packages/CherrySeed/)
 * [Changelog](./Changelog)
 * [Contact](./Contact)
