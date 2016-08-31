@@ -4,7 +4,7 @@ This extension is a repository for CherrySeed which use Entity Framework as O/R 
 
 ## Install
 
-Install Entity Framework Repository via [NuGet}(https://www.nuget.org/packages/CherrySeed.DataProviders.Csv/). 
+Install Entity Framework Repository via [NuGet](https://www.nuget.org/packages/CherrySeed.DataProviders.Csv/). 
 
 ## How To Use It
 
