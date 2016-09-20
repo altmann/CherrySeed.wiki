@@ -1,4 +1,4 @@
-CherrySeed is built from scratch with one architecture objective - customization and extensibility. So it is possible to create your own custom data providers, repositories, primary key ID generators, etc. 
+CherrySeed is built from scratch with one architecture objective - customization and extensibility. This means that it is possible to create your own custom data providers, repositories, primary key ID generators, etc. 
 
 ## Custom Data Provider
 
@@ -12,9 +12,9 @@ Implementing a custom data provider is easy. Create a class which inherits from 
         }
     }
 
-Method `GetEntityData()` returns a list of objects of class `EntityData`. The class `EntityData` consists of a property `EntityName`. This property should match with the name of the entity class. [How to have a match](./Defining-Test-Data#how-to-have-a-match).
+The method `GetEntityData()` returns a list of objects of the class `EntityData`. The class `EntityData` consists of a property `EntityName`. This property should match the name of the entity class. For more info see [How to have a match](./Defining-Test-Data#how-to-have-a-match).
 
-Property `Objects` defines test data as `Dictionary<string, string>`. The key of the dictionary contains the field name, the value of the dictionary contains the corresponding field value.
+Property `Objects` defines test data as `Dictionary<string, string>`. The key of the dictionary contains the field name and the value of the dictionary contains the corresponding field value.
  
     var entityData = new EntityData
     {
@@ -35,7 +35,7 @@ To set your self-created data provider globally see [Set Global Data Provider](.
 
 ## Custom Repository
 
-Create a new class which inherits from interface IRepository. 
+Create a new class which inherits from the interface IRepository. 
 
     public class MyCustomRepository : IRepository
     {
@@ -49,7 +49,7 @@ Create a new class which inherits from interface IRepository.
         { ... }
     }
 
-Method `SaveEntity(object obj)` creates a new entry from a specific entity in the database. Method `RemoveEntities(Type type)` removes all entries from a specific entity in the database. Parameter `type` is the entity class. Method `LoadEntity(Type type, object id)` loads a specific entry of a specific entity from the database. Parameter `type` is the entity class and parameter `id` is the primary key id. 
+The method `SaveEntity(object obj)` creates a new entry of a specific entity in the database. The method `RemoveEntities(Type type)` removes all entries from a specific entity in the database. The parameter `type` is the entity class. The method `LoadEntity(Type type, object id)` loads a specific entry of a specific entity from the database. The parameter `type` is the entity class and parameter `id` is the primary key ID. 
 
 To set your self-created repository globally see [Set Global Repository](./Repository#set-global-repository) or to set it entity-specific see [Set Entity Specific Repository](./Repository#set-entity-specific-repository).
 
@@ -63,11 +63,11 @@ Create a new class which inherits from `IPrimaryKeyIdGenerator`.
         { ... }
     }
 
-Method `Generate()` should return an unique identifier. It is up to the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Set Entity Specific ID Generator](./Entity-Settings#set-entity-specific-primary-key-id-generator).
+The method `Generate()` should return an unique identifier. It depends on the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Set Entity Specific ID Generator](./Entity-Settings#set-entity-specific-primary-key-id-generator).
 
 ## Custom Type Transformations
 
-To create a custom type transformation you have to create a class which inherits from `ITypeTransformation`. Method `Transform(Type type, string str)` is responsible to transform NOT nullable values. On the other side method `TransformNullable(Type type, string str)` is responsible to transform nullable values. 
+To create a custom type transformation you have to create a class which inherits from `ITypeTransformation`. The method `Transform(Type type, string str)` transforms NOT nullable values. On the other hand, the method `TransformNullable(Type type, string str)` is responsible for transforming nullable values. 
 
     public class CustomTypeTransformation: ITypeTransformation
     {
@@ -82,7 +82,7 @@ To create a custom type transformation you have to create a class which inherits
         }
     }
 
-At the end you have to register this custom type transformation with method `AddTypeTransformation(Type type, ITypeTransformation transformation)`. With this registration CherrySeed knows this custom type transformation and use it automatically if the destination type is the registered type. 
+Finally, you have to register this custom type transformation with the method `AddTypeTransformation(Type type, ITypeTransformation transformation)`. With this registration CherrySeed knows this custom type transformation and uses it automatically if the destination type is the registered type. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -90,7 +90,7 @@ At the end you have to register this custom type transformation with method `Add
         ...
     });
                 
-It is also possible to override build-in type transformations. For example to override the type transformation of type string you have to configure CherrySeed in the following way:
+It is also possible to override built-in type transformations. For example, to override the type transformation of type string you have to configure CherrySeed in the following way:
 
     var config = new CherrySeedConfiguration(cfg =>
     {
