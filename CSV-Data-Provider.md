@@ -2,29 +2,29 @@
 
 This extension is a data provider for CherrySeed which defines and loads test data from CSV files. 
 
-## Install
+## Installation
 
 Install CSV Data Provider via [NuGet](https://www.nuget.org/packages/CherrySeed.DataProviders.Csv/). 
 
-## How To Define Test Data
+## Defining Test Data
 
-You have to define one CSV file per entity. The name of the CSV file should match with the entity name. [How to have a match?](./Defining-Test-Data#how-to-have-a-match) For example the CSV file name is 'Person.csv' and the entity class name is 'Person'.
+You have to define one CSV file per entity. The name of the CSV file have to match with the entity name. [How to Have a Match?](./Defining-Test-Data#how-to-have-a-match) For example the CSV file name is 'Person.csv' and the entity class name is 'Person'.
 
 Within the CSV file the entity fields have to be defined in the first row. All the test data have to be defined starting second row. 
 
-## How To Configure It
+## Configuration
 
 This extension provide some configurations which can set via class `CsvDataProviderConfiguration`:
 
 | Setting Name  | Description | Default Value | Example |
 | ------------------------- | ------- |-----------------|----------------|
-| `FolderPath` | Folder path which contains CSV files |  | `"C:\Temp\TestData\"` |
+| `FolderPath` | Folder path containing CSV files |  | `"C:\Temp\TestData\"` |
 | `CsvFilePaths` | List of CSV file paths |  | `"C:\Temp\TestData\Person.csv"` |
-| `Delimiter` | Delimiter which separates values in CSV file | `";"` | `","` |
+| `Delimiter` | Delimiter separating values in CSV files | `";"` | `","` |
 
 ## How To Use It
 
-Here is a code block which initiate a CSV data provider and set it globally in CherrySeed. 
+This code block initiates a CSV data provider and sets it globally in CherrySeed. 
 
     var csvDataProviderConfiguration = new CsvDataProviderConfiguration() 
     {
