@@ -1,10 +1,10 @@
-Metadata of each entity have to be defined, so that CherrySeed knows the entity and also knows which fields are primary keys, which fields are foreign keys which entity specific repositories should be used, etc. 
+Metadata of each entity has to be defined, so that CherrySeed knows the entity and also knows which fields are primary keys, which fields are foreign keys which entity specific repositories should be used, etc. 
 
-## Set Entity
+## Setting Entity
 
-First, you have to declare the entity via method `ForEntity<T>()`. With this setting CherrySeed knows that there is an entity of a specific type T in the test data. If you have multiple entities then you have multiple calls of `ForEntity<T>()`. 
+First, you have to declare the entity via the method `ForEntity<T>()`. With this setting CherrySeed knows that there is an entity of a specific type T in the test data. If you have multiple entities then you have multiple calls of `ForEntity<T>()`. 
 
-Be careful, the order of the `ForEntity<T>()` calls is relevant. The seeding order is the same order like the order of the `ForEntity<T>()` settings. So if you have foreign keys the order is important. 
+Be careful, the order of the `ForEntity<T>()` calls is relevant. The seeding order is the same order as the order of the `ForEntity<T>()` settings. So if you have foreign keys the order is important. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -14,9 +14,9 @@ Be careful, the order of the `ForEntity<T>()` calls is relevant. The seeding ord
         cfg.ForEntity<Person>();
     });
 
-## Set Primary Key
+## Setting Primary Keys
 
-If the entity has a primary key then you have to declare it. You do this with the method `WithPrimaryKey(Expression<Func<T, object>> primaryKeyExpression)`. 
+If the entity has a primary key you have to declare it. You do this with the method `WithPrimaryKey(Expression<Func<T, object>> primaryKeyExpression)`. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -25,7 +25,7 @@ If the entity has a primary key then you have to declare it. You do this with th
             .WithPrimaryKey(e => e.Identification);
     });
 
-To simplify this primary key setting CherrySeed uses some global conventions here. Field with Name 'Id', 'ID', '&lt;ClassName&gt;Id' or '&lt;ClassName&gt;ID' are automatically declared as primary keys. So an entity 'Person' with primary key 'PersonId' doesn’t need a `WithPrimaryKey(...)` call. You can also set some global custom conventions with method `WithDefaultPrimaryKeyNames(params string[] primaryKeyNames)`. 
+To simplify this primary key setting CherrySeed uses some global conventions here. Fields with the name 'Id', 'ID', '&lt;ClassName&gt;Id' or '&lt;ClassName&gt;ID' are automatically declared as primary keys. So an entity 'Person' with primary key 'PersonId' doesn’t need a `WithPrimaryKey(...)` call. You can also set some global custom conventions with method `WithDefaultPrimaryKeyNames(params string[] primaryKeyNames)`. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -34,9 +34,9 @@ To simplify this primary key setting CherrySeed uses some global conventions her
         ...
     });
 
-## Set Reference (Foreign Key)
+## Setting References (=Foreign Keys)
 
-If the entity has a reference to another entity then you have to declare a foreign key. You do this with the method `WithReference(Expression<Func<T, object>> referenceExpression, Type referenceEntity)`. The first parameter declares a field as foreign key and the second parameter declares the type of the referenced entity. 
+If an entity has a reference to another entity then you have to declare a foreign key. This is done with the method `WithReference(Expression<Func<T, object>> referenceExpression, Type referenceEntity)`. The first parameter declares a field as foreign key and the second parameter declares the type of the referenced entity. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -45,15 +45,15 @@ If the entity has a reference to another entity then you have to declare a forei
             .WithReference(e => e.AddressId, typeof(Address));
     });
 
-Many O/R mapping frameworks support two ways to make references:
-- Foreign Key Field: The foreign key field of entity A contains the primary key id of the referenced entity B. Typical datatypes of foreign key fields are integer, Guid or string. 
-- Navigation Field: The navigation field of entity A contains a reference to the referenced entity B. The navigation field datatype is the class of the referenced entity B. 
+Many O/R mapping frameworks support two ways to create references:
+- Foreign Key Field: The foreign key field of entity A contains the primary key ID of the referenced entity B. Typical data types of foreign key fields are integer, Guid or string. 
+- Navigation Field: The navigation field of entity A contains a reference to the referenced entity B. The navigation field data type is the class of the referenced entity B. 
 
-CherrySeed support both ways and will handle it for you in the background. 
+CherrySeed supports both ways of creating references and will handle the referencing for you in the background. 
 
-## Set Entity Name
+## Setting Entity Name
 
-You can use the method `HasEntityName(string entityName)` to set for a specific entity a custom entity name. More info see [How to have a match?](./Defining-Test-Data#how-to-have-a-match).
+You can use the method `HasEntityName(string entityName)` to set a custom entity name for a specific entity. For more info see [How to Have a Match?](./Defining-Test-Data#how-to-have-a-match).
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -62,9 +62,9 @@ You can use the method `HasEntityName(string entityName)` to set for a specific 
             .HasEntityName("MyCustomPerson");
     });
 
-## Set Entity Specific Repository
+## Setting Entity Specific Repository
 
-It is possible to override for a specific entity the global repository. You do this with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
+It is possible to override the global repository for a specific entity. This is done with the method `WithRepository(IRepository repository)` by passing an instance of the repository. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -73,16 +73,16 @@ It is possible to override for a specific entity the global repository. You do t
             .WithRepository(entitySpecificRepository);
     });
 
-## Set Entity Specific Primary Key ID Generator
+## Setting Entity Specific Primary Key ID Generator
 
-It is also possible to overwrite the global ID generator for a specific entity. To do that you have to call one of these methods:
+It is also possible to overwrite the global ID generator for a specific entity. To do so one of these methods has to be called:
 
 - `WithPrimaryKeyIdGenerationInDatabase()`
 - `WithPrimaryKeyIdGenerationInApplicationAsInteger(int startId = 1, int steps = 1)`
 - `WithPrimaryKeyIdGenerationInApplicationAsGuid()`
 - `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`
 
-The following lines of code shows how to set an integer primary key id generator for a specific entity. 
+The following lines of code show how an integer primary key ID generator is set for a specific entity. 
 
     var config = new CherrySeedConfiguration(cfg =>
     {
@@ -91,4 +91,4 @@ The following lines of code shows how to set an integer primary key id generator
             .WithPrimaryKeyIdGenerationInApplicationAsInteger();
     });
 
-More info about primary key generators and these different methods see [Primary Key ID Generation](./Primary-Key-ID-Generation).
+For more info on primary key generators and these different methods see [Primary Key ID Generation](./Primary-Key-ID-Generation).
