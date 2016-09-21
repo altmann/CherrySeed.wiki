@@ -63,7 +63,7 @@ Create a new class which inherits from `IPrimaryKeyIdGenerator`.
         { ... }
     }
 
-The method `Generate()` should return an unique identifier. It depends on the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Setting Entity Specific ID Generator](./Entity-Settings#setting-entity-specific-primary-key-id-generator).
+The method `Generate()` should return an unique identifier. It depends on the implementation which datatype is returned. To set your self-created ID generator globally see [Setting Global ID Generator](./Primary-Key-ID-Generation#setting-global-id-generator) or to set it entity-specific see [Setting Entity Specific ID Generator](./Entity-Settings#setting-entity-specific-primary-key-id-generator).
 
 ## Custom Type Transformations
 
