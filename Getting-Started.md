@@ -14,7 +14,7 @@
     var cherrySeeder = config.CreateSeeder();
     cherrySeeder.Seed();
 
-CherrySeed require five things to work properly:
+CherrySeed requires five things to work properly:
 - Entity Class
 - Entity Settings
 - Test Data
