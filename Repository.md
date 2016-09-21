@@ -21,4 +21,4 @@ You can set a global repository with the method `WithRepository(IRepository repo
 
 ## Setting Entity Specific Repository
 
-It is also possible to override the global repository for a specific entity. For example, one entity needs special handling before inserting it into the database. For more info see [Set Entity Specific Repository](./Entity-Settings#set-entity-specific-repository).
+It is also possible to override the global repository for a specific entity. For example, one entity needs special handling before inserting it into the database. For more info see [Setting Entity Specific Repository](./Entity-Settings#setting-entity-specific-repository).
