@@ -21,7 +21,7 @@ CherrySeed replaces the human-readable IDs which are defined in the test data wi
 
 ## Custom ID Generators
 
-If you need another ID generator you can create a custom one. For more info see [Extensions](./Extensions). A custom ID generator is set with method `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`.
+If you need another ID generator you can create a custom one. For more info see [Custom Primary Key ID Generator](./Customization#custom-primary-key-id-generator). A custom ID generator is set globally or entity specific with method `WithCustomPrimaryKeyIdGenerationInApplication(IIdGenerator generator)`.
 
 ## Setting Global ID Generator
 
