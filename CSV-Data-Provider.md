@@ -32,7 +32,7 @@ This code block initiates a CSV data provider and sets it globally in CherrySeed
         Delimiter = ","
     };
 
-    var csvDataProvider = new CsvDataProvider();
+    var csvDataProvider = new CsvDataProvider(csvDataProviderConfiguration);
 
     var config = new CherrySeedConfiguration(cfg =>
     {
