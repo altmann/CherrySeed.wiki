@@ -31,7 +31,7 @@ Property `Objects` defines test data as `Dictionary<string, string>`. The key of
         }
     };
 
-To set your self-created data provider globally see [Set Global Data Provider](./Data-Provider#set-global-data-provider).
+To set your self-created data provider globally see [Setting Global Data Provider](./Data-Provider#setting-global-data-provider).
 
 ## Custom Repository
 
@@ -51,7 +51,7 @@ Create a new class which inherits from the interface IRepository.
 
 The method `SaveEntity(object obj)` creates a new entry of a specific entity in the database. The method `RemoveEntities(Type type)` removes all entries from a specific entity in the database. The parameter `type` is the entity class. The method `LoadEntity(Type type, object id)` loads a specific entry of a specific entity from the database. The parameter `type` is the entity class and parameter `id` is the primary key ID. 
 
-To set your self-created repository globally see [Set Global Repository](./Repository#set-global-repository) or to set it entity-specific see [Set Entity Specific Repository](./Repository#set-entity-specific-repository).
+To set your self-created repository globally see [Setting Global Repository](./Repository#setting-global-repository) or to set it entity-specific see [Setting Entity Specific Repository](./Repository#setting-entity-specific-repository).
 
 ## Custom Primary Key ID Generator
 
@@ -63,7 +63,7 @@ Create a new class which inherits from `IPrimaryKeyIdGenerator`.
         { ... }
     }
 
-The method `Generate()` should return an unique identifier. It depends on the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Set Entity Specific ID Generator](./Entity-Settings#set-entity-specific-primary-key-id-generator).
+The method `Generate()` should return an unique identifier. It depends on the implementation which datatype is returned. To set your self-created ID generator globally see [Set Global ID Generator](./Primary-Key-ID-Generation#set-global-id-generator) or to set it entity-specific see [Setting Entity Specific ID Generator](./Entity-Settings#setting-entity-specific-primary-key-id-generator).
 
 ## Custom Type Transformations
 
