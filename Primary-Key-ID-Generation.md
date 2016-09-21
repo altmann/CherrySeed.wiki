@@ -35,4 +35,4 @@ A global primary key ID generator is set with the methods described above. For e
 
 ## Setting Entity Specific ID Generator
 
-To override the global ID generator for a specific entity, see [Set Entity Specific Primary Key ID Generator](./Entity-Settings#setting-entity-specific-primary-key-id-generator)
+To override the global ID generator for a specific entity, see [Setting Entity Specific Primary Key ID Generator](./Entity-Settings#setting-entity-specific-primary-key-id-generator)
