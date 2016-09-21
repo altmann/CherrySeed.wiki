@@ -2,7 +2,7 @@ A repository is responsible for storing, clearing and loading test data of entit
 
 ## Existing Repositories
 
-The Entity Framework repository is the only one available via Nuget. For more info see [Custom Repository](./Customization#custom-repository).
+The Entity Framework repository is the only one available via Nuget. For more info see [Entity Framework Repository](./Entity-Framework-Repository).
 
 ## Custom Repositories
 
