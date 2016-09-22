@@ -8,42 +8,46 @@ Install Gherkin Data Provider via [NuGet](https://www.nuget.org/packages/CherryS
 
 ## Defining Test Data
 
-todo - this is the text from csv
+Test data can be defined with the beautiful Gherkin syntax which is known from SpecFlow or Cucumber. For each entity you have to call one Given sentence. Here is the content of the file `TestData.feature`:
 
-You have to define one CSV file per entity. The name of the CSV file have to match with the entity name. [How to Have a Match?](./Defining-Test-Data#how-to-have-a-match) For example the CSV file name is 'Person.csv' and the entity class name is 'Person'.
+    Feature: TestData
 
-Within the CSV file the entity fields have to be defined in the first row. All the test data have to be defined starting second row. 
+    Scenario: Adding test data
+        Given the following data of entity 'Person'
+        | Id   | Name    | Year       |
+        | PE1  | Michael | 2016-01-01 |
+        | PE2  | Julia   | 2016-02-01 |
+
+        Given the following data of entity 'Project'
+        | Id   | ProjectName     | Year       | Leader |
+        | PR1  | Sell cars       | 2016-01-05 | PE1    |
+        | PR2  | Increase budget | 2016-01-10 | PE2    |
+
+The name of the file (=TestData.feature), the name of the feature (=TestData) and the name of the scenario (= Adding test data) are not relevant. It is up to you how you name it. You can also determine the Given sentence but it is a must that the entity name is between `'`. This entity name in the sentence have to match the class name of the entity. For more info see [How to Have a Match?](./Defining-Test-Data#how-to-have-a-match). 
 
 ## Configuration
 
-todo - this is the text from csv
-
-This extension provide some configurations which can set via class `CsvDataProviderConfiguration`:
+This extension provide some configurations which can set via class `GherkinDataProviderConfiguration`:
 
 | Setting Name  | Description | Default Value | Example |
 | ------------------------- | ------- |-----------------|----------------|
-| `FolderPath` | Folder path containing CSV files |  | `"C:\Temp\TestData\"` |
-| `CsvFilePaths` | List of CSV file paths |  | `"C:\Temp\TestData\Person.csv"` |
-| `Delimiter` | Delimiter separating values in CSV files | `";"` | `","` |
+| `FilePaths` | List of Gherkin file paths. Relative and absolute paths are supported. |  | `"C:\Temp\TestData.feature"` or `"./TestData.feature"` |
 
 ## How To Use It
 
-todo - this is the text from csv
+This code block initiates a Gherkin data provider and sets it globally in CherrySeed. 
 
-This code block initiates a CSV data provider and sets it globally in CherrySeed. 
-
-    var csvDataProviderConfiguration = new CsvDataProviderConfiguration() 
+    var gherkinDataProviderConfiguration = new GherkinDataProviderConfiguration() 
     {
-        FolderPath = "C:\Temp\TestData\",
-        Delimiter = ","
+        FilePaths = new List<string> { "TestData.feature" }
     };
 
-    var csvDataProvider = new CsvDataProvider();
+    var gherkinDataProvider = new GherkinDataProvider(gherkinDataProviderConfiguration);
 
     var config = new CherrySeedConfiguration(cfg =>
     {
         ...
-        cfg.WithDataProvider(csvDataProvider);
+        cfg.WithDataProvider(gherkinDataProvider);
         ...
     });
 
