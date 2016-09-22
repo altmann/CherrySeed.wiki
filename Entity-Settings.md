@@ -51,6 +51,28 @@ Many O/R mapping frameworks support two ways to create references:
 
 CherrySeed supports both ways of creating references and will handle the referencing for you in the background. 
 
+## Setting Default Values
+
+It is possible to set a default value to a specific field of an entity. For example you want all test data items of entity `Person` set the field `IsApproved` to `true`. So it is not necessary to set this field in the data provider for all items. Instead it is enough to set it up in the entity settings with the following methods:
+
+* `WithFieldWithDefaultValue(Expression<Func<T, object>> fieldExpression, IDefaultValueProvider defaultValueProvider)`
+Setting the field of the entity with a lambda expression and pass an instance of a class which implement the interface `IDefaultValueProvider`. 
+
+* `WithFieldWithDefaultValue(Expression<Func<T, object>> fieldExpression, Func<object> defaultValueFunc)`
+Setting the field of the entity with a lambda expression and pass an function `Func<object>` which return the default value. 
+
+In the following code block a default value of field `IsAssigned` and `Birthdate` is set:
+
+    var config = new CherrySeedConfiguration(cfg =>
+    {
+        ...
+        cfg.ForEntity<Person>()
+            .WithFieldWithDefaultValue(e => e.IsAssigned, () => true)
+            .WithFieldWithDefaultValue(e => e.Birthdate, new RandomDateProvider());
+    });
+
+If a field has a default value and is also set in the data provider then the default value is overruled.
+
 ## Setting Entity Name
 
 You can use the method `HasEntityName(string entityName)` to set a custom entity name for a specific entity. For more info see [How to Have a Match?](./Defining-Test-Data#how-to-have-a-match).
