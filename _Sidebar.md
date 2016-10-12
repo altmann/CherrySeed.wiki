@@ -19,6 +19,10 @@
 
 * [Customization](./Customization)
 
+## Articles
+
+* [Why seeding test data into database using CherrySeed](https://medium.com/@michael_altmann/why-seeding-test-data-into-database-using-cherryseed-net-c-529da467ffd9#.hkhkkkg2t)
+
 ## Releases
 
 * [NuGet](https://www.nuget.org/packages/CherrySeed/)
