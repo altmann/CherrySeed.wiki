@@ -1,1 +1,1 @@
-in progress
+See article on medium [Setup and Seed Data in SpecFlow with CherrySeed](https://medium.com/@michael_altmann/setup-and-seed-data-in-specflow-with-cherryseed-7fabd649d9b9#.2agkaqgut)
