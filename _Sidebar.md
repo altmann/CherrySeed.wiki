@@ -24,6 +24,7 @@
 ## Articles
 
 * [Why seeding test data into database using CherrySeed](https://medium.com/@michael_altmann/why-seeding-test-data-into-database-using-cherryseed-net-c-529da467ffd9#.hkhkkkg2t)
+* [Setup And Seed Data In SpecFlow With CherrySeed](https://medium.com/@michael_altmann/setup-and-seed-data-in-specflow-with-cherryseed-7fabd649d9b9#.5rktuq6c2)
 
 ## Releases
 
